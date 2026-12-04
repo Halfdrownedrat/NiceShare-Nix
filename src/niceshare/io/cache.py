@@ -1,4 +1,4 @@
-"""Module for caching stuff."""
+"""Module for caching user actions."""
 from nicegui import app
 from nicegui.observables import ObservableDict, ObservableList
 
@@ -6,7 +6,7 @@ from niceshare.helper.i18n import i18n
 
 
 class Cache:
-    """Cache Class for storing data in memory (browser tab)."""
+    """Cache Class for storing data on-disk for each User"""
     def __init__(self, warehouses:list[Warehouse]): #TODO how to fix without circle import?s
         """Init for Cache.
 
@@ -80,7 +80,7 @@ class Cache:
 
     @classmethod
     def notified(cls) -> bool:
-        """Getter for the user notiefied flag.
+        """Getter for the user notified flag.
 
         Returns:
             bool: If the user is notified
