@@ -53,7 +53,7 @@ async def handle_request(
         overview = write_overview(request)
     else: # Read all sheets and get overview sheet
         sheets = pl.read_excel(excel_path, sheet_id=0, raise_if_empty=False)
-        overview = next(iter(sheets.values()))
+        overview = list(sheets.values())[0]
         if overview.is_empty(): 
             overview = write_overview(request)
         elif delete_request:
@@ -82,6 +82,8 @@ async def handle_request(
         request.update({"finish": i18n.get("finish.success")})
 
     sheets.update({request_name: df})
+    print(f"Sheets after update {sheets.keys()}")
+    print(df)
 
     # Find overlaps and add overlap column to each sheet accordingly
     # TODO Known Bug: If there is a request overlapping with more than one other request and this request gets deleted,
@@ -200,7 +202,7 @@ def find_overlaps(sheets:dict[str, DataFrame], request: dict[str, str | dict[str
 
     """
     # Check if to requests overlap timewise
-    overview = next(iter(sheets.values()))
+    overview = list(sheets.values())[0]
     overlap:str = i18n.get("form.overlap")
     start, end, _, year = convert_dates(request["dates"], string=False) 
     col_start = pl.col(i18n.get("form.start")).str.strptime(pl.Date, settings.date_format)
